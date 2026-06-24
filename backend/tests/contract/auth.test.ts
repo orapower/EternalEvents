@@ -103,6 +103,41 @@ describe('GET /api/auth/me', () => {
   });
 });
 
+describe('POST /api/auth/refresh', () => {
+  it('returns 200 and issues new access token cookie when refresh token is valid', async () => {
+    const loginRes = await request(app).post('/api/auth/register').send(registerPayload);
+    const cookies: string[] = Array.isArray(loginRes.headers['set-cookie'])
+      ? loginRes.headers['set-cookie']
+      : [loginRes.headers['set-cookie']];
+    const refreshCookie = cookies.find((c: string) => c.startsWith('refreshToken='));
+    expect(refreshCookie).toBeDefined();
+
+    const res = await request(app)
+      .post('/api/auth/refresh')
+      .set('Cookie', refreshCookie!);
+    expect(res.status).toBe(200);
+    expect(res.body.data).toMatchObject({ email: registerPayload.email });
+    const setCookies: string[] = Array.isArray(res.headers['set-cookie'])
+      ? res.headers['set-cookie']
+      : [res.headers['set-cookie']];
+    expect(setCookies.some((c: string) => c.startsWith('token='))).toBe(true);
+  });
+
+  it('returns 401 when no refresh token cookie is present', async () => {
+    const res = await request(app).post('/api/auth/refresh');
+    expect(res.status).toBe(401);
+    expect(res.body.error.code).toBe('UNAUTHORIZED');
+  });
+
+  it('returns 401 when refresh token is invalid', async () => {
+    const res = await request(app)
+      .post('/api/auth/refresh')
+      .set('Cookie', 'refreshToken=invalid.token.value; Path=/api/auth/refresh; HttpOnly');
+    expect(res.status).toBe(401);
+    expect(res.body.error.code).toBe('UNAUTHORIZED');
+  });
+});
+
 describe('POST /api/auth/logout', () => {
   it('returns 204 and clears token cookie', async () => {
     const loginRes = await request(app)

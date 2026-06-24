@@ -13,6 +13,7 @@ import { WeddingDashboardPage } from './pages/WeddingDashboardPage';
 import { GuestsPage } from './pages/GuestsPage';
 import { EventsPage } from './pages/EventsPage';
 import { AdminPage } from './pages/AdminPage';
+import { WeddingSummaryPage } from './pages/WeddingSummaryPage';
 import './styles.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
@@ -32,6 +33,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
               <Route path="/weddings/:weddingId" element={<WeddingDashboardPage />} />
               <Route path="/weddings/:weddingId/guests" element={<GuestsPage />} />
               <Route path="/weddings/:weddingId/events" element={<EventsPage />} />
+              <Route path="/weddings/:weddingId/summary" element={<WeddingSummaryPage />} />
             </Route>
 
             <Route element={<ProtectedRoute adminOnly />}>

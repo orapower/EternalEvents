@@ -1,6 +1,8 @@
 import React, { createContext, useContext, useReducer, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { User } from '../types';
 import { api, ApiClientError } from '../services/api';
+import { useIdleTimeout } from '../hooks/useIdleTimeout';
 
 interface AuthState {
   user: User | null;
@@ -30,14 +32,29 @@ interface AuthContextValue extends AuthState {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
+function IdleGuard() {
+  useIdleTimeout();
+  return null;
+}
+
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [state, dispatch] = useReducer(authReducer, { user: null, loading: true });
+  const navigate = useNavigate();
 
   useEffect(() => {
     api.get<User>('/api/auth/me')
       .then(user => dispatch({ type: 'SET_USER', payload: user }))
       .catch(() => dispatch({ type: 'SET_USER', payload: null }));
   }, []);
+
+  useEffect(() => {
+    function handleSessionExpired() {
+      dispatch({ type: 'SET_USER', payload: null });
+      navigate('/');
+    }
+    window.addEventListener('auth:session-expired', handleSessionExpired);
+    return () => window.removeEventListener('auth:session-expired', handleSessionExpired);
+  }, [navigate]);
 
   async function login(email: string, password: string): Promise<User> {
     const user = await api.post<User>('/api/auth/login', { email, password });
@@ -58,6 +75,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <AuthContext.Provider value={{ ...state, login, register, logout }}>
+      {state.user && <IdleGuard />}
       {children}
     </AuthContext.Provider>
   );

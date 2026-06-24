@@ -6,6 +6,7 @@ import { WeddingUser } from '../db/models/WeddingUser';
 import { Event } from '../db/models/Event';
 import { Guest } from '../db/models/Guest';
 import { Invitation } from '../db/models/Invitation';
+import { Note } from '../db/models/Note';
 import { User } from '../db/models/User';
 import { sequelize } from '../db';
 
@@ -220,4 +221,84 @@ export async function removeEditor(req: AuthRequest, res: Response) {
 
   await target.destroy();
   return res.status(204).send();
+}
+
+export async function summary(req: AuthRequest, res: Response) {
+  const { weddingId } = req.params;
+  const userId = req.user!.id;
+
+  const membership = await WeddingUser.findOne({ where: { weddingId, userId } });
+  if (!membership) {
+    return res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Wedding not found' } });
+  }
+
+  const [events, guests, weddingNotes] = await Promise.all([
+    Event.findAll({ where: { weddingId }, order: [['eventDatetime', 'ASC']] }),
+    Guest.findAll({ where: { weddingId }, order: [['name', 'ASC']] }),
+    Note.findAll({
+      where: { notableType: 'wedding', notableId: weddingId },
+      order: [['createdAt', 'ASC']],
+    }),
+  ]);
+
+  const eventsWithData = await Promise.all(
+    events.map(async (event) => {
+      const [invitations, notes] = await Promise.all([
+        Invitation.findAll({ where: { eventId: event.id } }),
+        Note.findAll({
+          where: { notableType: 'event', notableId: event.id },
+          order: [['createdAt', 'ASC']],
+        }),
+      ]);
+      return {
+        id: event.id,
+        name: event.name,
+        eventDatetime: event.eventDatetime,
+        location: event.location,
+        counts: {
+          total: invitations.length,
+          newlyAdded: invitations.filter(i => i.status === 'newly_added').length,
+          invited: invitations.filter(i => i.status === 'invited').length,
+          accepted: invitations.filter(i => i.status === 'accepted').length,
+          declined: invitations.filter(i => i.status === 'declined').length,
+        },
+        notes: notes.map(n => ({ id: n.id, body: n.body, createdAt: n.createdAt })),
+      };
+    })
+  );
+
+  const eventMap = new Map(events.map(e => [e.id, e.name]));
+
+  const guestsWithData = await Promise.all(
+    guests.map(async (guest) => {
+      const [invitations, notes] = await Promise.all([
+        Invitation.findAll({ where: { guestId: guest.id } }),
+        Note.findAll({
+          where: { notableType: 'guest', notableId: guest.id },
+          order: [['createdAt', 'ASC']],
+        }),
+      ]);
+      return {
+        id: guest.id,
+        name: guest.name,
+        invitedBy: guest.invitedBy,
+        contactEmail: guest.contactEmail,
+        invitations: invitations.map(inv => ({
+          invitationId: inv.id,
+          eventId: inv.eventId,
+          eventName: eventMap.get(inv.eventId) ?? '',
+          status: inv.status,
+        })),
+        notes: notes.map(n => ({ id: n.id, body: n.body, createdAt: n.createdAt })),
+      };
+    })
+  );
+
+  return res.status(200).json({
+    data: {
+      events: eventsWithData,
+      guests: guestsWithData,
+      weddingNotes: weddingNotes.map(n => ({ id: n.id, body: n.body, createdAt: n.createdAt })),
+    },
+  });
 }

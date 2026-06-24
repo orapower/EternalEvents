@@ -43,6 +43,7 @@ router.put(
 router.delete('/:weddingId', requireWeddingEditor(), weddingsController.remove);
 
 router.get('/:weddingId/dashboard', requireWeddingEditor(), weddingsController.dashboard);
+router.get('/:weddingId/summary', requireWeddingEditor(), weddingsController.summary);
 
 router.get('/:weddingId/users', requireWeddingEditor(), weddingsController.listEditors);
 

@@ -99,6 +99,49 @@ export interface DashboardEvent {
   };
 }
 
+export interface SummaryNote {
+  id: string;
+  body: string;
+  createdAt: string;
+}
+
+export interface SummaryInvitation {
+  invitationId: string;
+  eventId: string;
+  eventName: string;
+  status: InvitationStatus;
+}
+
+export interface SummaryEvent {
+  id: string;
+  name: string;
+  eventDatetime: string;
+  location: string;
+  counts: {
+    total: number;
+    newlyAdded: number;
+    invited: number;
+    accepted: number;
+    declined: number;
+  };
+  notes: SummaryNote[];
+}
+
+export interface SummaryGuest {
+  id: string;
+  name: string;
+  invitedBy: InvitedBy;
+  contactEmail: string | null;
+  invitations: SummaryInvitation[];
+  notes: SummaryNote[];
+}
+
+export interface WeddingSummary {
+  events: SummaryEvent[];
+  guests: SummaryGuest[];
+  weddingNotes: SummaryNote[];
+}
+
 export interface PaginationMeta {
   page: number;
   pageSize: number;

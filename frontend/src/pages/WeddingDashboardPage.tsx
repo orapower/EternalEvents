@@ -101,11 +101,12 @@ export function WeddingDashboardPage() {
       <nav className="wedding-nav">
         <Link to={`/weddings/${weddingId}/guests`} className="btn-nav">Guests</Link>
         <Link to={`/weddings/${weddingId}/events`} className="btn-nav">Events</Link>
+        <Link to={`/weddings/${weddingId}/summary`} className="btn-nav">Summary</Link>
       </nav>
 
       <section className="dashboard-section">
         <h2>Event Dashboard</h2>
-        <Dashboard events={dashboardEvents} />
+        <Dashboard events={dashboardEvents} weddingId={weddingId!} />
       </section>
 
       <section className="notes-section">

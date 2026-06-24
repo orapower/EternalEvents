@@ -123,6 +123,33 @@ describe('GET /api/weddings/:weddingId/dashboard', () => {
   });
 });
 
+describe('GET /api/weddings/:weddingId/summary', () => {
+  it('returns 200 with events, guests, and weddingNotes arrays', async () => {
+    const cookie = await registerAndLogin();
+    const create = await request(app).post('/api/weddings').set('Cookie', cookie).send(weddingPayload);
+    const id = create.body.data.id;
+
+    const res = await request(app).get(`/api/weddings/${id}/summary`).set('Cookie', cookie);
+    expect(res.status).toBe(200);
+    expect(res.body.data).toHaveProperty('events');
+    expect(res.body.data).toHaveProperty('guests');
+    expect(res.body.data).toHaveProperty('weddingNotes');
+    expect(Array.isArray(res.body.data.events)).toBe(true);
+    expect(Array.isArray(res.body.data.guests)).toBe(true);
+    expect(Array.isArray(res.body.data.weddingNotes)).toBe(true);
+  });
+
+  it('returns 404 for a wedding the caller does not belong to', async () => {
+    const cookieA = await registerAndLogin('a@example.com');
+    const cookieB = await registerAndLogin('b@example.com');
+    const create = await request(app).post('/api/weddings').set('Cookie', cookieA).send(weddingPayload);
+    const id = create.body.data.id;
+
+    const res = await request(app).get(`/api/weddings/${id}/summary`).set('Cookie', cookieB);
+    expect(res.status).toBe(404);
+  });
+});
+
 describe('POST /api/weddings/:weddingId/users', () => {
   it('adds a collaborator by email', async () => {
     const cookieA = await registerAndLogin('a@example.com');

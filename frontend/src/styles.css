@@ -150,6 +150,9 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
   box-shadow: var(--shadow);
 }
 .auth-switch { text-align: center; margin-top: 12px; font-size: 0.9rem; }
+.auth-form label { display: flex; flex-direction: column; gap: 6px; font-weight: 500; margin-bottom: 12px; }
+.auth-form h2 { margin-bottom: 20px; }
+.auth-form button[type="submit"] { width: 100%; margin-top: 8px; }
 
 /* ===========================
    Home page
@@ -185,7 +188,8 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
    Dashboard
    =========================== */
 .dashboard { display: flex; flex-direction: column; gap: 16px; }
-.dashboard-event-card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; }
+.dashboard-event-card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; cursor: pointer; transition: box-shadow 0.15s; }
+.dashboard-event-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.12); }
 .dashboard-event-header { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
 .dashboard-event-header h3 { font-size: 1.1rem; }
 .event-location { font-size: 0.85rem; color: var(--text-muted); }
@@ -335,6 +339,34 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
 .admin-table th { font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted); }
 .admin-table tr:last-child td { border-bottom: none; }
 .admin-table select { padding: 4px 8px; border: 1px solid var(--border); border-radius: var(--radius); }
+
+/* ===========================
+   Summary page
+   =========================== */
+.summary-section { margin-top: 36px; }
+.summary-section > h2 { margin-bottom: 16px; padding-bottom: 8px; border-bottom: 2px solid var(--border); }
+.summary-event-card, .summary-guest-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.summary-card-header { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+.summary-card-header h3 { font-size: 1.1rem; margin: 0; }
+.summary-invited-by { font-size: 0.85rem; color: var(--text-muted); }
+.summary-contact { font-size: 0.85rem; color: var(--text-muted); }
+.summary-invitation-list { list-style: none; display: flex; flex-direction: column; gap: 6px; margin: 10px 0; }
+.summary-invitation-row { display: flex; align-items: center; gap: 10px; }
+.summary-event-name { font-size: 0.9rem; min-width: 120px; }
+.summary-event-guest-list { list-style: none; display: flex; flex-direction: column; gap: 6px; margin: 10px 0 16px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+.summary-event-guest-row { display: flex; align-items: center; gap: 10px; }
+.summary-guest-name { font-size: 0.9rem; }
+.summary-notes { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+.summary-notes-heading { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 8px; }
+.summary-note-item { margin-bottom: 10px; }
+.summary-note-item .note-date { font-size: 0.78rem; color: var(--text-muted); display: block; margin-bottom: 4px; }
+.summary-empty-notes { font-size: 0.88rem; color: var(--text-muted); font-style: italic; margin-top: 8px; }
 
 /* ===========================
    Utilities

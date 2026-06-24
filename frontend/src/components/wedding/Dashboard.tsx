@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { DashboardEvent } from '../../types';
 
 const STATUS_LABELS: Record<string, string> = {
@@ -17,9 +18,10 @@ const STATUS_COLORS: Record<string, string> = {
 
 interface Props {
   events: DashboardEvent[];
+  weddingId: string;
 }
 
-export function Dashboard({ events }: Props) {
+export function Dashboard({ events, weddingId }: Props) {
   if (events.length === 0) {
     return <p className="empty-state">No events yet. Add your first event below.</p>;
   }
@@ -27,7 +29,7 @@ export function Dashboard({ events }: Props) {
   return (
     <div className="dashboard">
       {events.map(event => (
-        <div key={event.id} className="dashboard-event-card">
+        <Link key={event.id} to={`/weddings/${weddingId}/events`} className="dashboard-event-card" style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}>
           <div className="dashboard-event-header">
             <h3>{event.name}</h3>
             <span className="event-date">
@@ -45,7 +47,7 @@ export function Dashboard({ events }: Props) {
               </div>
             ))}
           </div>
-        </div>
+        </Link>
       ))}
     </div>
   );
