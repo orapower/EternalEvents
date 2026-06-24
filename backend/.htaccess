@@ -1,0 +1,4 @@
+PassengerNodejs /usr/local/nvm/versions/node/v20/bin/node
+PassengerMaxPoolSize 2
+PassengerMaxRequests 1000
+PassengerMemoryLimit 256
