@@ -74,6 +74,18 @@ export function GuestRow({ guest, weddingId, onChanged, onEdit, onDelete }: Prop
               <span className="note-count-badge">{noteCount}</span>
             )}
           </button>
+          {guest.invitations.length > 0 && (
+            <button
+              onClick={async () => {
+                if (!confirm(`Remove ${guest.name} from all events?`)) return;
+                await api.delete(`/api/weddings/${weddingId}/guests/${guest.id}/invitations`);
+                onChanged();
+              }}
+              className="btn-sm btn-danger-sm"
+            >
+              Remove from all events
+            </button>
+          )}
           <button onClick={() => onDelete(guest.id)} className="btn-sm btn-danger-sm">Delete</button>
         </div>
       </div>

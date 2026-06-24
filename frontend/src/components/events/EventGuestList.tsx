@@ -18,6 +18,12 @@ export function EventGuestList({ eventId, weddingId, invitations, onStatusChange
     onStatusChange();
   }
 
+  async function handleDelete(invitationId: string, guestName: string) {
+    if (!confirm(`Remove ${guestName} from this event?`)) return;
+    await api.delete(`/api/weddings/${weddingId}/invitations/${invitationId}`);
+    onStatusChange();
+  }
+
   return (
     <div
       ref={setNodeRef}
@@ -35,6 +41,13 @@ export function EventGuestList({ eventId, weddingId, invitations, onStatusChange
                 value={inv.status}
                 onChange={status => handleStatusChange(inv.id, status)}
               />
+              <button
+                onClick={() => handleDelete(inv.id, inv.Guest?.name ?? 'this guest')}
+                className="btn-sm btn-danger-sm"
+                title="Remove from event"
+              >
+                × Remove
+              </button>
             </li>
           ))}
         </ul>

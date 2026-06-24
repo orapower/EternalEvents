@@ -132,6 +132,18 @@ export function EventsPage() {
                     <div className="event-column-actions">
                       <button onClick={() => setEditingEvent(ev)} className="btn-sm">Edit</button>
                       <button onClick={() => handleDeleteEvent(ev.id)} className="btn-sm btn-danger-sm">Delete</button>
+                      {(ev.invitations ?? []).length > 0 && (
+                        <button
+                          onClick={async () => {
+                            if (!confirm(`Remove all guests from ${ev.name}?`)) return;
+                            await api.delete(`/api/weddings/${weddingId}/events/${ev.id}/invitations`);
+                            await load();
+                          }}
+                          className="btn-sm btn-danger-sm"
+                        >
+                          Remove all guests
+                        </button>
+                      )}
                       <button onClick={() => setExpandedEventId(expandedEventId === ev.id ? null : ev.id)} className="btn-sm">
                         Notes
                       </button>

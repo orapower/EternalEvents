@@ -96,3 +96,27 @@ export async function remove(req: AuthRequest, res: Response) {
   await invitation.destroy();
   return res.status(204).send();
 }
+
+export async function removeByGuest(req: AuthRequest, res: Response) {
+  const { weddingId, guestId } = req.params;
+
+  const guest = await Guest.findOne({ where: { id: guestId, weddingId } });
+  if (!guest) {
+    return res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Guest not found' } });
+  }
+
+  await Invitation.destroy({ where: { guestId } });
+  return res.status(204).send();
+}
+
+export async function removeByEvent(req: AuthRequest, res: Response) {
+  const { weddingId, eventId } = req.params;
+
+  const event = await Event.findOne({ where: { id: eventId, weddingId } });
+  if (!event) {
+    return res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Event not found' } });
+  }
+
+  await Invitation.destroy({ where: { eventId } });
+  return res.status(204).send();
+}

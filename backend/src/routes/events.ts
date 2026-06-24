@@ -4,6 +4,7 @@ import { authenticate } from '../middleware/authenticate';
 import { requireWeddingEditor } from '../middleware/authorize';
 import { handleValidationErrors } from '../middleware/validate';
 import * as eventsController from '../controllers/eventsController';
+import * as invitationsController from '../controllers/invitationsController';
 
 const router = Router({ mergeParams: true });
 
@@ -37,5 +38,6 @@ router.put(
 );
 
 router.delete('/:eventId', eventsController.remove);
+router.delete('/:eventId/invitations', invitationsController.removeByEvent);
 
 export default router;
