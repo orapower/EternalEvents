@@ -47,7 +47,7 @@ describe('Guest assignment and status flow', () => {
       .set('Cookie', cookie).send({ status: 'declined' });
 
     const dashRes = await request(app).get(`/api/weddings/${weddingId}/dashboard`).set('Cookie', cookie);
-    const event = dashRes.body.data.events[0];
+    const event = dashRes.body.data[0];
     expect(event.counts.total).toBe(2);
     expect(event.counts.accepted).toBe(1);
     expect(event.counts.declined).toBe(1);

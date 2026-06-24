@@ -16,7 +16,8 @@
 ## One-time setup
 
 ```bash
-# On the server, in the backend directory:
+# On the server — run all commands from the backend/ directory:
+cd backend
 npm install --omit=dev
 cp .env.example .env
 # Edit .env with production DATABASE_URL, JWT_SECRET, etc.

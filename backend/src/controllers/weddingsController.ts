@@ -164,7 +164,7 @@ export async function dashboard(req: AuthRequest, res: Response) {
     })
   );
 
-  return res.status(200).json({ data: { weddingId, events: eventsWithCounts } });
+  return res.status(200).json({ data: eventsWithCounts });
 }
 
 export async function listEditors(req: AuthRequest, res: Response) {

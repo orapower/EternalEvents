@@ -1,8 +1,8 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { DndContext, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
+import { DndContext, PointerSensor, useSensor, useSensors, pointerWithin } from '@dnd-kit/core';
 import { useDraggable } from '@dnd-kit/core';
-import { Event, Guest, PaginationMeta } from '../types';
+import { Event, Guest } from '../types';
 import { api, ApiClientError } from '../services/api';
 import { EventForm } from '../components/events/EventForm';
 import { EventGuestList } from '../components/events/EventGuestList';
@@ -46,7 +46,7 @@ export function EventsPage() {
     try {
       const [eventData, guestData] = await Promise.all([
         api.get<Event[]>(`/api/weddings/${weddingId}/events`),
-        api.get<{ data: Guest[]; meta: PaginationMeta }>(`/api/weddings/${weddingId}/guests?pageSize=200`),
+        api.getPaginated<Guest>(`/api/weddings/${weddingId}/guests?pageSize=200`),
       ]);
       setEvents(eventData);
       setAllGuests(guestData.data);
@@ -106,7 +106,7 @@ export function EventsPage() {
         </div>
       )}
 
-      <DndContext sensors={sensors} onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
+      <DndContext sensors={sensors} collisionDetection={pointerWithin} onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
         <div className="events-layout">
           <div className="guest-sidebar">
             <h3>Drag guests onto events</h3>

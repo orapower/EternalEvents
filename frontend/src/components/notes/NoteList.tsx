@@ -7,9 +7,10 @@ import { NoteEditor } from './NoteEditor';
 interface Props {
   notableType: NotableType;
   notableId: string;
+  onCountChange?: (count: number) => void;
 }
 
-export function NoteList({ notableType, notableId }: Props) {
+export function NoteList({ notableType, notableId, onCountChange }: Props) {
   const [notes, setNotes] = useState<Note[]>([]);
   const [error, setError] = useState('');
   const [showEditor, setShowEditor] = useState(false);
@@ -18,6 +19,7 @@ export function NoteList({ notableType, notableId }: Props) {
     try {
       const data = await api.get<Note[]>(`/api/notes?notableType=${notableType}&notableId=${notableId}`);
       setNotes(data);
+      onCountChange?.(data.length);
     } catch (err) {
       setError(err instanceof ApiClientError ? err.message : 'Failed to load notes');
     }

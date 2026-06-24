@@ -9,6 +9,11 @@ export async function list(req: AuthRequest, res: Response) {
   const events = await Event.findAll({
     where: { weddingId },
     order: [['eventDatetime', 'ASC']],
+    include: [{
+      model: Invitation,
+      as: 'invitations',
+      include: [{ model: Guest, attributes: ['id', 'name', 'invitedBy'] }],
+    }],
   });
   return res.status(200).json({ data: events });
 }

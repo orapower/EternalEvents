@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { DndContext, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
+import { DndContext, PointerSensor, useSensor, useSensors, pointerWithin } from '@dnd-kit/core';
 import { Guest, Event, PaginationMeta } from '../types';
 import { api, ApiClientError } from '../services/api';
 import { GuestRow } from '../components/guests/GuestRow';
@@ -36,7 +36,7 @@ export function GuestsPage() {
     if (!weddingId) return;
     try {
       const [guestData, eventData] = await Promise.all([
-        api.get<{ data: Guest[]; meta: PaginationMeta }>(`/api/weddings/${weddingId}/guests?page=${page}&pageSize=25`),
+        api.getPaginated<Guest>(`/api/weddings/${weddingId}/guests?page=${page}&pageSize=25`),
         api.get<Event[]>(`/api/weddings/${weddingId}/events`),
       ]);
       setGuests(guestData.data);
@@ -85,13 +85,6 @@ export function GuestsPage() {
 
       {error && <ErrorMessage message={error} />}
 
-      <div className="events-drop-bar">
-        <span className="drop-bar-label">Drop guests onto an event:</span>
-        {events.map(ev => (
-          <EventDropTarget key={ev.id} event={ev} weddingId={weddingId!} />
-        ))}
-      </div>
-
       {editingGuest && (
         <div className="modal-overlay">
           <div className="modal">
@@ -105,7 +98,14 @@ export function GuestsPage() {
         </div>
       )}
 
-      <DndContext sensors={sensors} onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
+      <DndContext sensors={sensors} collisionDetection={pointerWithin} onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
+        <div className="events-drop-bar">
+          <span className="drop-bar-label">Drop guests onto an event:</span>
+          {events.map(ev => (
+            <EventDropTarget key={ev.id} event={ev} weddingId={weddingId!} />
+          ))}
+        </div>
+
         <div className="guest-grid">
           {guests.length === 0 ? (
             <p className="empty-state">No guests yet.</p>

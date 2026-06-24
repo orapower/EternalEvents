@@ -118,8 +118,8 @@ describe('GET /api/weddings/:weddingId/dashboard', () => {
 
     const res = await request(app).get(`/api/weddings/${id}/dashboard`).set('Cookie', cookie);
     expect(res.status).toBe(200);
-    expect(res.body.data.events).toHaveLength(1);
-    expect(res.body.data.events[0].counts.total).toBe(0);
+    expect(res.body.data).toHaveLength(1);
+    expect(res.body.data[0].counts.total).toBe(0);
   });
 });
 

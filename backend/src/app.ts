@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import './db'; // initializes Sequelize and calls init() on all models
 import express from 'express';
 import helmet from 'helmet';
 import cors from 'cors';

@@ -34,8 +34,8 @@ describe('Wedding setup flow', () => {
 
     const dashRes = await request(app).get(`/api/weddings/${weddingId}/dashboard`).set('Cookie', cookie);
     expect(dashRes.status).toBe(200);
-    expect(dashRes.body.data.events).toHaveLength(2);
-    dashRes.body.data.events.forEach((e: any) => {
+    expect(dashRes.body.data).toHaveLength(2);
+    dashRes.body.data.forEach((e: any) => {
       expect(e.counts.total).toBe(0);
       expect(e.counts.accepted).toBe(0);
     });

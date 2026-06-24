@@ -2,6 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
+import { ErrorBoundary } from './components/shared/ErrorBoundary';
 import { ProtectedRoute } from './components/shared/ProtectedRoute';
 import { NavBar } from './components/shared/NavBar';
 import { HomePage } from './pages/HomePage';
@@ -17,6 +18,7 @@ import './styles.css';
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <BrowserRouter>
+      <ErrorBoundary>
       <AuthProvider>
         <NavBar />
         <main className="app-main">
@@ -38,6 +40,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
           </Routes>
         </main>
       </AuthProvider>
+      </ErrorBoundary>
     </BrowserRouter>
   </React.StrictMode>
 );
