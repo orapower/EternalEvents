@@ -17,6 +17,7 @@ describe('Wedding setup flow', () => {
   it('register → create wedding → add 2 events → dashboard shows both with 0 counts', async () => {
     const regRes = await request(app).post('/api/auth/register').send({
       name: 'Alice', email: 'alice@example.com', password: 'password123',
+      captchaToken: 'test-token',
     });
     const cookie = regRes.headers['set-cookie'] as unknown as string[];
 

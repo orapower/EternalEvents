@@ -26,7 +26,7 @@ function authReducer(state: AuthState, action: AuthAction): AuthState {
 
 interface AuthContextValue extends AuthState {
   login: (email: string, password: string) => Promise<User>;
-  register: (name: string, email: string, password: string) => Promise<User>;
+  register: (name: string, email: string, password: string, captchaToken: string) => Promise<User>;
   logout: () => Promise<void>;
 }
 
@@ -62,8 +62,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return user;
   }
 
-  async function register(name: string, email: string, password: string): Promise<User> {
-    const user = await api.post<User>('/api/auth/register', { name, email, password });
+  async function register(name: string, email: string, password: string, captchaToken: string): Promise<User> {
+    const user = await api.post<User>('/api/auth/register', { name, email, password, captchaToken });
     dispatch({ type: 'SET_USER', payload: user });
     return user;
   }

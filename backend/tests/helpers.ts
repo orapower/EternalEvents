@@ -13,7 +13,7 @@ export async function registerAndGetCookie(
   name = 'Alice',
   password = 'password123'
 ): Promise<string[]> {
-  const res = await request(app).post('/api/auth/register').send({ name, email, password });
+  const res = await request(app).post('/api/auth/register').send({ name, email, password, captchaToken: 'test-token' });
   return getCookies(res);
 }
 

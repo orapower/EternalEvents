@@ -16,6 +16,7 @@ afterAll(async () => { await sequelize.close(); });
 async function setup() {
   const regRes = await request(app).post('/api/auth/register').send({
     name: 'Alice', email: 'alice@example.com', password: 'password123',
+    captchaToken: 'test-token',
   });
   const cookie = regRes.headers['set-cookie'] as unknown as string[];
   const wRes = await request(app).post('/api/weddings').set('Cookie', cookie)
@@ -111,6 +112,7 @@ describe('DELETE /api/weddings/:weddingId/invitations/:invitationId', () => {
     // Create a second user with their own wedding
     const reg2 = await request(app).post('/api/auth/register').send({
       name: 'Eve', email: 'eve@example.com', password: 'password123',
+      captchaToken: 'test-token',
     });
     const cookie2 = reg2.headers['set-cookie'] as unknown as string[];
     const w2 = await request(app).post('/api/weddings').set('Cookie', cookie2)

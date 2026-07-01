@@ -16,6 +16,7 @@ afterAll(async () => { await sequelize.close(); });
 async function setup() {
   const regRes = await request(app).post('/api/auth/register').send({
     name: 'Alice', email: 'alice@example.com', password: 'password123',
+    captchaToken: 'test-token',
   });
   const cookie = regRes.headers['set-cookie'] as unknown as string[];
   const wRes = await request(app).post('/api/weddings').set('Cookie', cookie)
@@ -80,7 +81,7 @@ describe('PUT /api/notes/:noteId', () => {
       .send({ notableType: 'wedding', notableId: weddingId, body: noteBody });
     const noteId = create.body.data.id;
 
-    await request(app).post('/api/auth/register').send({ name: 'Bob', email: 'bob@example.com', password: 'password123' });
+    await request(app).post('/api/auth/register').send({ name: 'Bob', email: 'bob@example.com', password: 'password123', captchaToken: 'test-token' });
     const bobLogin = await request(app).post('/api/auth/login').send({ email: 'bob@example.com', password: 'password123' });
     const bobCookie = bobLogin.headers['set-cookie'] as unknown as string[];
 

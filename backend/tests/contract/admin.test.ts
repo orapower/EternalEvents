@@ -16,6 +16,7 @@ afterAll(async () => { await sequelize.close(); });
 async function createAdmin() {
   await request(app).post('/api/auth/register').send({
     name: 'Admin', email: 'admin@example.com', password: 'password123',
+    captchaToken: 'test-token',
   });
   await User.update({ role: 'admin' }, { where: { email: 'admin@example.com' } });
   const login = await request(app).post('/api/auth/login').send({ email: 'admin@example.com', password: 'password123' });
@@ -25,6 +26,7 @@ async function createAdmin() {
 async function createEditor() {
   const res = await request(app).post('/api/auth/register').send({
     name: 'Editor', email: 'editor@example.com', password: 'password123',
+    captchaToken: 'test-token',
   });
   return res.headers['set-cookie'] as unknown as string[];
 }

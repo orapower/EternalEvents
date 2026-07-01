@@ -17,6 +17,7 @@ describe('GET /api/weddings/:weddingId/summary — data correctness', () => {
   it('returns correct counts, invitation statuses, and notes for all entity types', async () => {
     const regRes = await request(app).post('/api/auth/register').send({
       name: 'Alice', email: 'alice@example.com', password: 'password123',
+      captchaToken: 'test-token',
     });
     const cookie = regRes.headers['set-cookie'] as unknown as string[];
 
@@ -91,6 +92,7 @@ describe('GET /api/weddings/:weddingId/summary — data correctness', () => {
   it('returns events ordered by eventDatetime ascending', async () => {
     const regRes = await request(app).post('/api/auth/register').send({
       name: 'Alice', email: 'alice@example.com', password: 'password123',
+      captchaToken: 'test-token',
     });
     const cookie = regRes.headers['set-cookie'] as unknown as string[];
 

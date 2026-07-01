@@ -21,9 +21,17 @@ const registerPayload = {
   name: 'Alice Test',
   email: 'alice@example.com',
   password: 'password123',
+  captchaToken: 'test-token',
 };
 
 describe('POST /api/auth/register', () => {
+  it('returns 400 CAPTCHA_FAILED when captchaToken is missing', async () => {
+    const { captchaToken: _, ...payloadWithoutToken } = registerPayload;
+    const res = await request(app).post('/api/auth/register').send(payloadWithoutToken);
+    expect(res.status).toBe(400);
+    expect(res.body.error.code).toBe('CAPTCHA_FAILED');
+  });
+
   it('returns 201 with user data and sets token cookie', async () => {
     const res = await request(app).post('/api/auth/register').send(registerPayload);
     expect(res.status).toBe(201);

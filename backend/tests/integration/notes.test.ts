@@ -19,6 +19,7 @@ describe('Notes CRUD flow', () => {
   it('create note → editedAt null → edit → editedAt set → non-author 403', async () => {
     const regRes = await request(app).post('/api/auth/register').send({
       name: 'Alice', email: 'alice@example.com', password: 'password123',
+      captchaToken: 'test-token',
     });
     const cookieA = regRes.headers['set-cookie'] as unknown as string[];
 
@@ -39,6 +40,7 @@ describe('Notes CRUD flow', () => {
 
     const bRes = await request(app).post('/api/auth/register').send({
       name: 'Bob', email: 'bob@example.com', password: 'password123',
+      captchaToken: 'test-token',
     });
     const cookieB = bRes.headers['set-cookie'] as unknown as string[];
 

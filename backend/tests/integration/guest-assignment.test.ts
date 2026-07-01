@@ -17,6 +17,7 @@ describe('Guest assignment and status flow', () => {
   it('add guests → assign to events → change status → dashboard counts update', async () => {
     const regRes = await request(app).post('/api/auth/register').send({
       name: 'Alice', email: 'alice@example.com', password: 'password123',
+      captchaToken: 'test-token',
     });
     const cookie = regRes.headers['set-cookie'] as unknown as string[];
 
