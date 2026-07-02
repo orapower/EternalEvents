@@ -1,0 +1,29 @@
+schema_version: "1.0"
+
+extension:
+  id: git
+  name: "Git Branch"
+  version: "1.0.0"
+  description: "Automatically creates a numbered git branch when a new feature spec is started"
+  author: wep-project
+  license: MIT
+
+requires:
+  speckit_version: ">=0.2.0"
+
+provides:
+  commands:
+    - name: speckit.git.branch
+      file: commands/speckit.git.branch.md
+      description: "Create a numbered git branch for the current feature"
+
+hooks:
+  before_specify:
+    command: speckit.git.branch
+    optional: false
+    description: "Create git branch before feature specification begins"
+
+tags:
+  - "git"
+  - "branch"
+  - "workflow"

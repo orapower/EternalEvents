@@ -1,8 +1,17 @@
 installed:
+- git
 - agent-context
 settings:
   auto_execute_hooks: true
 hooks:
+  before_specify:
+  - extension: git
+    command: speckit.git.branch
+    enabled: true
+    optional: false
+    priority: 5
+    description: Create numbered git branch before feature specification begins
+    condition: null
   after_specify:
   - extension: agent-context
     command: speckit.agent-context.update

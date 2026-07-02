@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Wedding } from '../types';
 import { api, ApiClientError } from '../services/api';
 import { WeddingForm } from '../components/wedding/WeddingForm';
+import { WeddingCountdown } from '../components/wedding/WeddingCountdown';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { ErrorMessage } from '../components/shared/ErrorMessage';
 
@@ -64,6 +65,7 @@ export function WeddingsPage() {
                   <span>{w.eventCount} event{w.eventCount !== 1 ? 's' : ''}</span>
                   <span>{w.guestCount} guest{w.guestCount !== 1 ? 's' : ''}</span>
                 </div>
+                <WeddingCountdown weddingDate={w.weddingDate} />
               </Link>
             </li>
           ))}

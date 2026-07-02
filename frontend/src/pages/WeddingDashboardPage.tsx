@@ -3,6 +3,7 @@ import { useParams, useNavigate, Link } from 'react-router-dom';
 import { Wedding, DashboardEvent } from '../types';
 import { api, ApiClientError } from '../services/api';
 import { Dashboard } from '../components/wedding/Dashboard';
+import { WeddingCountdown } from '../components/wedding/WeddingCountdown';
 import { WeddingForm } from '../components/wedding/WeddingForm';
 import { CollaboratorsPanel } from '../components/wedding/CollaboratorsPanel';
 import { NoteList } from '../components/notes/NoteList';
@@ -66,6 +67,7 @@ export function WeddingDashboardPage() {
           <p className="wedding-date">
             {new Date(wedding.weddingDate).toLocaleDateString(undefined, { dateStyle: 'long' })}
           </p>
+          <WeddingCountdown weddingDate={wedding.weddingDate} />
           {wedding.description && <p className="wedding-desc">{wedding.description}</p>}
         </div>
         <div className="page-actions">
